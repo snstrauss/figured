@@ -6,6 +6,18 @@ Figured is designed to turn a static list into a personal workspace: explore wha
 
 The first app slice is available: create independent profiles, browse the category tree, and reopen saved work. Editing, ratings, ordering, archive, and search are planned next.
 
+## How I worked with AI
+
+I started Figured because I recognized a lot of my own experiences in an AskReddit thread about ADHD. Summarizing those experiences from memory was hard. I wanted a way to work through them at my own pace and bring concrete examples to my first appointment.
+
+1. **Turn the thread into a working list.** I gave ChatGPT comments from the thread and asked it to group the experiences into basic categories and describe them in plain language. That gave me a starting point I could read and question. [Starting list](.scratch/symptoms-manager/adhd-reddit-symptoms-list-formatted.md)
+2. **Give the list structure.** I worked with Codex to turn the Markdown list into a JSON catalog. Stable IDs let the app refer to an entry even if its wording or category changes. [JSON catalog](data/catalog.json)
+3. **Build enough UI to try it.** I used Codex to build a first version where I could open a profile and browse the catalog. The app is still in progress, and working with a real list gave me something concrete to refine while building it.
+4. **Review the catalog against its source.** I used a higher-capability ChatGPT model to revisit the structured list alongside the original comments. It proposed merging entries that expressed the same difficulty, moving entries to better-fitting categories, and clarifying wording where similar experiences were worth keeping distinct. [Catalog audit](data/adhd_catalog_audit.md)
+5. **Make the editorial decisions myself.** An interview in chat felt too serial, so I asked a higher-capability Codex model to turn the audit into a fixed questionnaire in a local web UI. I can see one decision at a time, compare the entries, accept a suggestion or write my own, and pause and resume. The questionnaire runs offline and exports my choices to Markdown. I’m working through it now, and the exported decisions will guide the next catalog revision. [Local review tool](tools/catalog-review/index.html)
+
+The last step also changed what I asked the AI to optimize for. An early question focused on which entries should be rateable. My goal was simpler. I wanted a personal map of what I recognize in myself, including coping strategies alongside difficulties. I asked Codex to start with the overlaps so I could spend my attention deciding which distinctions would help me explain my experience.
+
 ## Run locally
 
 Use Node.js 22.12 or newer. The client and server are independent projects, each with its own package manifest, lockfile, dependencies, and tests. Start each in its own terminal; there is no root startup command.
