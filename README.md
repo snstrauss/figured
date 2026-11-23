@@ -32,7 +32,7 @@ The client runs Vite and proxies `/api` to the server. Both listen on loopback o
 
 Server `PORT` and client `API_PORT` default to `3001`; set both if you change the API port. Server `FIGURED_PROFILES_DIR` selects an alternate profile directory.
 
-Profiles remain in the repository's `data/profiles/`, ignored by Git. Copy that directory to back up your work. Each file includes independent entries, categories, and name dictionaries.
+Profiles remain in the repository's `data/profiles/`, ignored by Git. Copy that directory to back up your work. Each file contains personal ratings and examples keyed by stable symptom IDs. Categories and symptom definitions come from the shared catalog.
 
 ## Checks and tests
 
@@ -74,10 +74,18 @@ Frontend code lives in `client/src/`: `App.tsx` owns the layout, `features/profi
 - [Specification](.scratch/symptoms-manager/spec.md)
 - [Implementation tasks](.scratch/symptoms-manager/issues/)
 - [Domain glossary](GLOSSARY.md)
-- [Base JSON data](data/symptoms-base.json)
+- [Catalog](data/catalog.json)
 - [Starting symptom list](.scratch/symptoms-manager/adhd-reddit-symptoms-list-formatted.md)
 
-The base JSON defines categories and their ordered symptom IDs. Symptom names and descriptions use translation keys derived from those IDs; the text lives in [locales/he.json](locales/he.json) and [locales/en.json](locales/en.json). The original Markdown lists remain as reference material.
+[data/catalog.json](data/catalog.json) is the maintained source of category membership, ordering, colors, English names, and descriptions. The server derives category structure and English i18n resources from it when loading the catalog.
+
+[locales/en.json](locales/en.json) is generated for use as the translation reference. After editing the catalog, regenerate it from `server/`:
+
+```bash
+npm run generate:i18n
+```
+
+Edit the catalog rather than `locales/en.json`. Maintain [locales/he.json](locales/he.json) and future languages separately, using the same keys as the generated English file. Generation only writes English; other translations remain untouched. Client interface strings remain in `client/src/i18n/`. The original Markdown lists remain as reference material.
 
 ## Logo
 

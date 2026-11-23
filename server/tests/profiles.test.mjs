@@ -44,6 +44,14 @@ test('a new profile stores only personal assessments and browses a shared transl
   assert.deepEqual(Object.keys(profile).sort(), ['id', 'name', 'symptoms']);
   const catalog = await (await request('/api/catalog')).json();
   assert.equal(catalog.categories.length, 9);
+  const source = JSON.parse(await readFile(new URL('../../data/catalog.json', import.meta.url), 'utf8'));
+  const firstCategory = source.categories[0];
+  const firstSymptom = firstCategory.symptoms[0];
+  assert.equal(catalog.categories[0].id, firstCategory.id);
+  assert.equal(catalog.translations.en.categories[firstCategory.id].name, firstCategory.name);
+  assert.deepEqual(catalog.translations.en.symptoms[firstSymptom.id], {
+    name: firstSymptom.name, generalDescription: firstSymptom.generalDescription,
+  });
   const symptomIds = catalog.categories.flatMap((category) => category.entryIds);
   assert.equal(symptomIds.length, 100);
   for (const language of ['he', 'en']) {
@@ -92,7 +100,7 @@ test('malformed saved state is reported on list and load without replacing the f
 
 test('personal assessments survive restart independently of other profiles and the catalog', async (t) => {
   const directory = await storage(t);
-  const baseFiles = ['data/symptoms-base.json', 'locales/he.json', 'locales/en.json'].map(file => new URL(`../../${file}`, import.meta.url));
+  const baseFiles = ['data/catalog.json', 'locales/he.json', 'locales/en.json'].map(file => new URL(`../../${file}`, import.meta.url));
   const original = await Promise.all(baseFiles.map((file) => readFile(file, 'utf8')));
   const request = await start(t, directory);
   const first = await (await createProfile(request, '../שם פרטי')).json();

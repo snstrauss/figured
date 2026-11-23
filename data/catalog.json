@@ -1,0 +1,567 @@
+{
+  "categories": [
+    {
+      "id": "category-01",
+      "name": "Executive functions, motivation and task performance",
+      "colorKey": "blue",
+      "symptoms": [
+        {
+          "id": "symptom-001",
+          "name": "Task Paralysis",
+          "generalDescription": "Wanting to do something but feeling unable to make yourself start."
+        },
+        {
+          "id": "symptom-002",
+          "name": "Task Initiation Difficulty",
+          "generalDescription": "Moving from a decision to action takes a disproportionate amount of effort."
+        },
+        {
+          "id": "symptom-003",
+          "name": "Procrastination",
+          "generalDescription": "Putting off tasks even when it is clear that the delay will cause problems."
+        },
+        {
+          "id": "symptom-004",
+          "name": "Task Completion Difficulty",
+          "generalDescription": "Projects reach 80% or 99% completion and simply stay there."
+        },
+        {
+          "id": "symptom-005",
+          "name": "Executive Dysfunction",
+          "generalDescription": "Difficulty planning, prioritizing, organizing and carrying out actions."
+        },
+        {
+          "id": "symptom-006",
+          "name": "Task Switching Difficulty",
+          "generalDescription": "Difficulty stopping one activity and starting another."
+        },
+        {
+          "id": "symptom-007",
+          "name": "Side Questing",
+          "generalDescription": "Starting one thing and finding yourself doing something completely different."
+        },
+        {
+          "id": "symptom-008",
+          "name": "Perfectionism",
+          "generalDescription": "Being unable to move forward because something still does not feel good enough."
+        },
+        {
+          "id": "symptom-009",
+          "name": "Overplanning",
+          "generalDescription": "Spending so much time planning that you never get to doing."
+        },
+        {
+          "id": "symptom-010",
+          "name": "Intention–Action Gap",
+          "generalDescription": "Planning lots of things in the evening for the next day but not actually doing them."
+        },
+        {
+          "id": "symptom-011",
+          "name": "Difficulty With Self-Directed Tasks",
+          "generalDescription": "Finding it easier to act when someone else asks than when you have to take the initiative yourself."
+        },
+        {
+          "id": "symptom-012",
+          "name": "Need for Purpose",
+          "generalDescription": "Finding it hard to follow or remember instructions without understanding the reasoning behind them."
+        },
+        {
+          "id": "symptom-013",
+          "name": "Resistance to Prescribed Methods",
+          "generalDescription": "Being willing to do a task but resisting being told exactly how to do it."
+        },
+        {
+          "id": "symptom-014",
+          "name": "Difficulty Prioritizing",
+          "generalDescription": "Important tasks do not necessarily feel urgent or appealing."
+        },
+        {
+          "id": "symptom-015",
+          "name": "Commitment Difficulty",
+          "generalDescription": "Difficulty committing to decisions, projects or long-term plans."
+        }
+      ]
+    },
+    {
+      "id": "category-02",
+      "name": "Attention, concentration and stimuli",
+      "colorKey": "teal",
+      "symptoms": [
+        {
+          "id": "symptom-016",
+          "name": "Hyperfocus",
+          "generalDescription": "Becoming completely absorbed in an interesting activity and losing awareness of your surroundings."
+        },
+        {
+          "id": "symptom-017",
+          "name": "Hyperfixation",
+          "generalDescription": "An intense preoccupation with a particular subject, sometimes briefly before moving on to another."
+        },
+        {
+          "id": "symptom-018",
+          "name": "Interest-Based Attention",
+          "generalDescription": "Being able to concentrate for hours on something interesting but barely at all on something that is not."
+        },
+        {
+          "id": "symptom-019",
+          "name": "Chronic Boredom",
+          "generalDescription": "Feeling that things become boring very quickly."
+        },
+        {
+          "id": "symptom-020",
+          "name": "Stimulation Seeking",
+          "generalDescription": "A need for novelty, interest, excitement or challenge."
+        },
+        {
+          "id": "symptom-021",
+          "name": "Understimulation",
+          "generalDescription": "Significant discomfort when there is not enough interest or activity."
+        },
+        {
+          "id": "symptom-022",
+          "name": "Overstimulation",
+          "generalDescription": "Noise, people or surrounding activity create an overwhelming amount of input."
+        },
+        {
+          "id": "symptom-023",
+          "name": "Distractibility",
+          "generalDescription": "Involuntarily shifting between thoughts and stimuli."
+        },
+        {
+          "id": "symptom-024",
+          "name": "Mind Wandering",
+          "generalDescription": "Your mind drifts away from the current activity to other things."
+        },
+        {
+          "id": "symptom-025",
+          "name": "Careless Mistakes",
+          "generalDescription": "Understanding the task fully but making small mistakes, such as using the wrong sign in a calculation."
+        },
+        {
+          "id": "symptom-026",
+          "name": "Interruption Sensitivity",
+          "generalDescription": "A brief interruption breaks your train of thought and makes it hard to return to it."
+        },
+        {
+          "id": "symptom-027",
+          "name": "Mental Restlessness",
+          "generalDescription": "Feeling that your mind never stops working."
+        },
+        {
+          "id": "symptom-028",
+          "name": "Racing Thoughts",
+          "generalDescription": "A rapid stream of thoughts that is hard to slow down."
+        },
+        {
+          "id": "symptom-029",
+          "name": "Constant Internal Music",
+          "generalDescription": "Songs play in your head repeatedly without a conscious choice."
+        },
+        {
+          "id": "symptom-030",
+          "name": "Rumination",
+          "generalDescription": "Repeatedly returning to past events, mistakes or conversations."
+        }
+      ]
+    },
+    {
+      "id": "category-03",
+      "name": "Time, memory and continuity",
+      "colorKey": "violet",
+      "symptoms": [
+        {
+          "id": "symptom-031",
+          "name": "Time Blindness",
+          "generalDescription": "Difficulty sensing how much time has passed or how much time remains."
+        },
+        {
+          "id": "symptom-032",
+          "name": "Time Optimism",
+          "generalDescription": "Overestimating how much you can get done in a given amount of time."
+        },
+        {
+          "id": "symptom-033",
+          "name": "Time Overestimation",
+          "generalDescription": "Assuming a task will take hours and avoiding starting it as a result."
+        },
+        {
+          "id": "symptom-034",
+          "name": "Waiting Mode",
+          "generalDescription": "One appointment in the middle of the day makes it feel impossible to do anything beforehand."
+        },
+        {
+          "id": "symptom-035",
+          "name": "Chronic Lateness",
+          "generalDescription": "Arriving late even when you prepare in advance."
+        },
+        {
+          "id": "symptom-036",
+          "name": "Time Anxiety",
+          "generalDescription": "An intense fear of being late, leading to arriving very early or avoiding plans."
+        },
+        {
+          "id": "symptom-037",
+          "name": "Out of Sight, Out of Mind",
+          "generalDescription": "Things you cannot see effectively stop existing in your day-to-day awareness."
+        },
+        {
+          "id": "symptom-038",
+          "name": "Working Memory Difficulties",
+          "generalDescription": "Difficulty keeping instructions, steps or temporary information in mind."
+        },
+        {
+          "id": "symptom-039",
+          "name": "Autobiographical Memory Gaps",
+          "generalDescription": "Whole periods or events in your life are hard to remember."
+        },
+        {
+          "id": "symptom-040",
+          "name": "Forgetting Intentions",
+          "generalDescription": "Remembering that you meant to do something only after the opportunity has passed."
+        },
+        {
+          "id": "symptom-041",
+          "name": "Losing Track of Relationships",
+          "generalDescription": "Not noticing how long it has been since you last spoke with someone."
+        },
+        {
+          "id": "symptom-042",
+          "name": "Habituation to Reminders",
+          "generalDescription": "An object in plain sight becomes part of the background and you stop noticing it."
+        }
+      ]
+    },
+    {
+      "id": "category-04",
+      "name": "Emotional regulation and self-worth",
+      "colorKey": "rose",
+      "symptoms": [
+        {
+          "id": "symptom-043",
+          "name": "Emotional Dysregulation",
+          "generalDescription": "Emotions arise with an intensity that is hard to manage."
+        },
+        {
+          "id": "symptom-044",
+          "name": "Rejection Sensitivity / RSD",
+          "generalDescription": "A strong, distressing emotional response to rejection, criticism or feeling that someone is disappointed in you."
+        },
+        {
+          "id": "symptom-045",
+          "name": "Emotional Overwhelm",
+          "generalDescription": "Relatively small things cause a significant feeling of overwhelm."
+        },
+        {
+          "id": "symptom-046",
+          "name": "Emotional Meltdowns",
+          "generalDescription": "Moments when your ability to cope breaks down."
+        },
+        {
+          "id": "symptom-047",
+          "name": "Sudden Anger",
+          "generalDescription": "Moving very quickly from calm to intense anger."
+        },
+        {
+          "id": "symptom-048",
+          "name": "Justice Sensitivity",
+          "generalDescription": "Difficulty letting go of the feeling that something is unfair."
+        },
+        {
+          "id": "symptom-049",
+          "name": "Excessive Empathy",
+          "generalDescription": "Strongly sharing in other people's emotional distress."
+        },
+        {
+          "id": "symptom-050",
+          "name": "Low Self-Esteem",
+          "generalDescription": "Seeing yourself as lazy, a failure or incapable."
+        },
+        {
+          "id": "symptom-051",
+          "name": "Achievement Disconnect",
+          "generalDescription": "Successes and compliments do not bring a feeling of satisfaction or pride."
+        },
+        {
+          "id": "symptom-052",
+          "name": "Chronic Guilt",
+          "generalDescription": "Feeling guilty about things you have not done, even when you really want to do them."
+        },
+        {
+          "id": "symptom-053",
+          "name": "Emotional Exhaustion",
+          "generalDescription": "Feeling drained by the effort of functioning and coping."
+        },
+        {
+          "id": "symptom-054",
+          "name": "Persistent Hypervigilance",
+          "generalDescription": "A lasting sense of tension or an internal state of emergency."
+        },
+        {
+          "id": "symptom-055",
+          "name": "Overexplaining",
+          "generalDescription": "A need to explain and justify your behavior or decisions in detail."
+        },
+        {
+          "id": "symptom-056",
+          "name": "Defensiveness",
+          "generalDescription": "Experiencing a reminder or request for clarification as personal criticism."
+        }
+      ]
+    },
+    {
+      "id": "category-05",
+      "name": "Relationships and social behavior",
+      "colorKey": "indigo",
+      "symptoms": [
+        {
+          "id": "symptom-057",
+          "name": "Difficulty Maintaining Friendships",
+          "generalDescription": "Friendships fade because you forget to reach out or catch up."
+        },
+        {
+          "id": "symptom-058",
+          "name": "Not Missing People",
+          "generalDescription": "Not necessarily missing people even when they are important in your life."
+        },
+        {
+          "id": "symptom-059",
+          "name": "Social Overwhelm",
+          "generalDescription": "Being around people can feel exhausting despite wanting connection."
+        },
+        {
+          "id": "symptom-060",
+          "name": "Limerence",
+          "generalDescription": "An intense preoccupation with a particular person and your thoughts and feelings about them."
+        },
+        {
+          "id": "symptom-061",
+          "name": "Interrupting Others",
+          "generalDescription": "Feeling a need to say something immediately before you forget it."
+        },
+        {
+          "id": "symptom-062",
+          "name": "Finishing Others' Sentences",
+          "generalDescription": "Finding it hard to wait for another person to finish speaking."
+        },
+        {
+          "id": "symptom-063",
+          "name": "Impulsive Speech",
+          "generalDescription": "Saying things without thinking enough about how they will be received."
+        },
+        {
+          "id": "symptom-064",
+          "name": "Difficulty With Authority",
+          "generalDescription": "Clashing with managers or authority figures when asking for explanations or questioning instructions."
+        },
+        {
+          "id": "symptom-065",
+          "name": "Social Misunderstandings",
+          "generalDescription": "Innocent questions or behavior are interpreted as defiance, rudeness or disrespect."
+        },
+        {
+          "id": "symptom-066",
+          "name": "Romantic Avoidance",
+          "generalDescription": "Avoiding the possibility of a romantic relationship out of fear of rejection."
+        }
+      ]
+    },
+    {
+      "id": "category-06",
+      "name": "Habits, impulsivity and addictions",
+      "colorKey": "orange",
+      "symptoms": [
+        {
+          "id": "symptom-067",
+          "name": "Impulsivity",
+          "generalDescription": "Acting before thinking about the consequences."
+        },
+        {
+          "id": "symptom-068",
+          "name": "Risk Seeking",
+          "generalDescription": "A tendency toward gambling, thrills or risky decisions."
+        },
+        {
+          "id": "symptom-069",
+          "name": "Substance Use Vulnerability",
+          "generalDescription": "An increased tendency to develop substance use problems and addiction."
+        },
+        {
+          "id": "symptom-070",
+          "name": "Self-Medication",
+          "generalDescription": "Using cannabis, alcohol or other substances to relax or slow down thoughts."
+        },
+        {
+          "id": "symptom-071",
+          "name": "Binge Eating",
+          "generalDescription": "Eating large amounts, sometimes to cope with boredom or emotions."
+        },
+        {
+          "id": "symptom-072",
+          "name": "Food Fixation",
+          "generalDescription": "Eating the same food for days or weeks and then switching to something else."
+        },
+        {
+          "id": "symptom-073",
+          "name": "Food Cravings",
+          "generalDescription": "Intense cravings for particular foods."
+        },
+        {
+          "id": "symptom-074",
+          "name": "Persistent Food Noise",
+          "generalDescription": "An ongoing mental preoccupation with eating."
+        },
+        {
+          "id": "symptom-075",
+          "name": "Hypersexuality",
+          "generalDescription": "Intense sexual desire or preoccupation with sex that sometimes leads to risky behavior."
+        }
+      ]
+    },
+    {
+      "id": "category-07",
+      "name": "Sleep, fatigue and energy",
+      "colorKey": "slate",
+      "symptoms": [
+        {
+          "id": "symptom-076",
+          "name": "Delayed Sleep Phase",
+          "generalDescription": "A natural tendency to fall asleep and wake up late."
+        },
+        {
+          "id": "symptom-077",
+          "name": "Revenge Bedtime Procrastination",
+          "generalDescription": "Staying awake to gain personal time, even when tired."
+        },
+        {
+          "id": "symptom-078",
+          "name": "Difficulty Falling Asleep",
+          "generalDescription": "Thoughts do not settle down as bedtime approaches."
+        },
+        {
+          "id": "symptom-079",
+          "name": "Sleep Dysregulation",
+          "generalDescription": "Difficulty maintaining regular sleep times or sleeping through the night."
+        },
+        {
+          "id": "symptom-080",
+          "name": "Intrusive Sleep",
+          "generalDescription": "Sudden sleepiness, especially during activities that are not sufficiently interesting."
+        },
+        {
+          "id": "symptom-081",
+          "name": "Chronic Fatigue",
+          "generalDescription": "Persistent exhaustion, even without significant physical effort."
+        },
+        {
+          "id": "symptom-082",
+          "name": "Mental Fatigue",
+          "generalDescription": "The effort of sustaining attention leaves you feeling drained."
+        },
+        {
+          "id": "symptom-083",
+          "name": "Energy Crashes",
+          "generalDescription": "Shifting from high energy to exhaustion later in the day."
+        },
+        {
+          "id": "symptom-084",
+          "name": "Paradoxical Stimulant Response",
+          "generalDescription": "Reports of calmness or sleepiness after caffeine or stimulant medication. This response is not unique to ADHD and is not diagnostic of it."
+        }
+      ]
+    },
+    {
+      "id": "category-08",
+      "name": "Sensory regulation, body and movement",
+      "colorKey": "green",
+      "symptoms": [
+        {
+          "id": "symptom-085",
+          "name": "Sensory Sensitivity",
+          "generalDescription": "High sensitivity to noise, touch or other sensory input."
+        },
+        {
+          "id": "symptom-086",
+          "name": "Auditory Processing Difficulties",
+          "generalDescription": "Hearing the words but taking time to understand their meaning."
+        },
+        {
+          "id": "symptom-087",
+          "name": "Clumsiness",
+          "generalDescription": "Bumping into objects, dropping things and not noticing your surroundings."
+        },
+        {
+          "id": "symptom-088",
+          "name": "Hypermobility",
+          "generalDescription": "A greater-than-usual range of joint movement, mentioned as a possible associated condition."
+        },
+        {
+          "id": "symptom-089",
+          "name": "Dysgraphia",
+          "generalDescription": "Difficulty with handwriting, including writing that is hard to read."
+        },
+        {
+          "id": "symptom-090",
+          "name": "Face Recognition Difficulties",
+          "generalDescription": "Difficulty recognizing people by their faces."
+        },
+        {
+          "id": "symptom-091",
+          "name": "Physical Restlessness",
+          "generalDescription": "Difficulty standing still or remaining without movement."
+        },
+        {
+          "id": "symptom-092",
+          "name": "Fidgeting",
+          "generalDescription": "Moving your hands, feet or objects while sitting."
+        },
+        {
+          "id": "symptom-093",
+          "name": "Ignoring Bodily Signals",
+          "generalDescription": "Putting off going to the bathroom or ignoring physical needs while engaged in an activity."
+        },
+        {
+          "id": "symptom-094",
+          "name": "Difficulty Stopping an Activity",
+          "generalDescription": "Continuing an interesting activity despite tiredness, pain or needing a break."
+        }
+      ]
+    },
+    {
+      "id": "category-09",
+      "name": "Associated patterns and other reported conditions",
+      "colorKey": "amber",
+      "symptoms": [
+        {
+          "id": "symptom-095",
+          "name": "Doom Piles",
+          "generalDescription": "Things pile up because they have no regular place or you never finish dealing with them."
+        },
+        {
+          "id": "symptom-096",
+          "name": "Organizational Overcompensation",
+          "generalDescription": "Relying heavily on lists, reminders and routines to avoid forgetting things."
+        },
+        {
+          "id": "symptom-097",
+          "name": "Math Difficulties",
+          "generalDescription": "Difficulty with calculations or understanding mathematical material. This is not a symptom unique to ADHD."
+        },
+        {
+          "id": "symptom-098",
+          "name": "Difficulty Adapting to Changes",
+          "generalDescription": "Unexpected changes can cause overwhelm."
+        },
+        {
+          "id": "symptom-099",
+          "name": "Perimenopause-Related Symptom Worsening",
+          "generalDescription": "Hormonal changes that may worsen attention and regulation difficulties in some women."
+        },
+        {
+          "id": "symptom-100",
+          "name": "Co-occurring Physical Conditions",
+          "generalDescription": "Mentions of POTS, connective tissue problems and inflammatory conditions; these are not ADHD symptoms in themselves."
+        }
+      ]
+    }
+  ]
+}
