@@ -43,24 +43,29 @@ test('a new profile stores only personal assessments and browses a shared transl
   assert.deepEqual(profile.symptoms, {});
   assert.deepEqual(Object.keys(profile).sort(), ['id', 'name', 'symptoms']);
   const catalog = await (await request('/api/catalog')).json();
-  assert.equal(catalog.categories.length, 9);
   const source = JSON.parse(await readFile(new URL('../../data/catalog.json', import.meta.url), 'utf8'));
-  const firstCategory = source.categories[0];
-  const firstSymptom = firstCategory.symptoms[0];
-  assert.equal(catalog.categories[0].id, firstCategory.id);
-  assert.equal(catalog.translations.en.categories[firstCategory.id].name, firstCategory.name);
-  assert.deepEqual(catalog.translations.en.symptoms[firstSymptom.id], {
-    name: firstSymptom.name, generalDescription: firstSymptom.generalDescription,
-  });
+  assert.deepEqual(catalog.categories, source.categories.map(({ id, colorKey, symptoms }) => ({
+    id, name: `categories.${id}.name`, colorKey, entryIds: symptoms.map((symptom) => symptom.id),
+  })));
+  const categoryIds = catalog.categories.map(({ id }) => id);
   const symptomIds = catalog.categories.flatMap((category) => category.entryIds);
-  assert.equal(symptomIds.length, 100);
+  assert.equal(new Set(categoryIds).size, categoryIds.length);
+  assert.equal(new Set(symptomIds).size, symptomIds.length);
   for (const language of ['he', 'en']) {
+    assert.deepEqual(Object.keys(catalog.translations[language].categories).sort(), categoryIds.toSorted());
+    assert.deepEqual(Object.keys(catalog.translations[language].symptoms).sort(), symptomIds.toSorted());
     for (const category of catalog.categories) {
       assert.ok(catalog.translations[language].categories[category.id].name);
     }
     for (const id of symptomIds) {
       assert.ok(catalog.translations[language].symptoms[id].name);
       assert.ok(catalog.translations[language].symptoms[id].generalDescription);
+    }
+  }
+  for (const { id, name, symptoms } of source.categories) {
+    assert.equal(catalog.translations.en.categories[id].name, name);
+    for (const { id: symptomId, name, generalDescription } of symptoms) {
+      assert.deepEqual(catalog.translations.en.symptoms[symptomId], { name, generalDescription });
     }
   }
 

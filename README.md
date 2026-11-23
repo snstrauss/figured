@@ -69,7 +69,7 @@ Server tests use Node's test runner with temporary profile storage and temporary
 
 ## Planned features
 
-- **A shared starting point:** 100 entries across nine categories, stored as a JSON base list.
+- **A shared starting point:** 87 entries across nine categories, stored as a JSON base list.
 - **Independent profiles:** each profile starts fresh and keeps its own assessments, notes, and organization.
 - **Hebrew RTL interface:** compact category trees with readable English entry names.
 - **Personal reflection:** impact ratings from 1–5, editable descriptions, and separate personal experience notes.
