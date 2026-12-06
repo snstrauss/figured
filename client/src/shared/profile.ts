@@ -28,10 +28,19 @@ export interface ProfileSummary {
   name: string;
 }
 
+export const fitRatings = [1, 2, 3, 4, 5] as const;
+export type FitRating = (typeof fitRatings)[number];
+
 export interface SymptomAssessment {
-  impactRating: number | null;
-  personalExamples: string[];
+  impactRating?: number | null;
+  fitRating?: FitRating;
+  personalExamples?: string[];
 }
+
+export type AssessmentChanges = {
+  fitRating?: FitRating;
+  personalExperience?: string;
+};
 
 export interface Profile extends ProfileSummary {
   symptoms: Record<string, SymptomAssessment>;

@@ -1,4 +1,10 @@
-import type { Catalog, Profile, ProfileSummary } from "../../shared/profile";
+import type {
+  AssessmentChanges,
+  Catalog,
+  Profile,
+  ProfileSummary,
+  SymptomAssessment,
+} from "../../shared/profile";
 
 class ProfileApiError extends Error {
   constructor(public code: string) {
@@ -10,6 +16,8 @@ const errorKeys: Record<string, string> = {
   invalid_name: "errors.invalid_name",
   invalid_profile: "errors.invalid_profile",
   not_found: "errors.not_found",
+  profile_not_found: "errors.profile_not_found",
+  catalog_entry_not_found: "errors.catalog_entry_not_found",
   storage_error: "errors.storage_error",
 };
 
@@ -30,6 +38,19 @@ export const profilesApi = {
   catalog: () => request<Catalog>("/api/catalog"),
   list: () => request<{ profiles: ProfileSummary[] }>("/api/profiles"),
   load: (id: string) => request<Profile>(`/api/profiles/${id}/state`),
+  updateAssessment: (
+    profileId: string,
+    entryId: string,
+    changes: AssessmentChanges,
+  ) =>
+    request<SymptomAssessment>(
+      `/api/profiles/${profileId}/symptoms/${entryId}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(changes),
+      },
+    ),
   create: (name: string) =>
     request<Profile>("/api/profiles", {
       method: "POST",

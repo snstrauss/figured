@@ -1,7 +1,14 @@
 import { LanguageProvider } from "../src/i18n/LanguageProvider";
 import i18n from "../src/i18n/i18n";
 import { beforeEach, afterEach, expect, test, vi } from "vitest";
-import { act, cleanup, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useProfilesStore } from "../src/features/profiles/useProfilesStore";
 import { App } from "../src/features/app/App";
@@ -55,6 +62,95 @@ function mockApi(
       : handler(path, options),
   );
 }
+
+async function openEnglishProfile(
+  update: (path: string, patch: Record<string, unknown>) => Promise<Response>,
+) {
+  await i18n.changeLanguage("en");
+  mockApi(async (path, options) => {
+    if (path === "/api/profiles") return Response.json({ profiles: [profile] });
+    if (options?.method !== "PATCH") return Response.json(profile);
+    return update(path, JSON.parse(String(options.body)));
+  });
+  const user = userEvent.setup();
+  render(
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>,
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "Open profile אישי" }),
+  );
+  await user.click(screen.getByRole("button", { name: "Start guided rating" }));
+  return user;
+}
+
+test("a number key saves once, keeps the card on failure, and focuses completion after retry", async () => {
+  let complete!: (response: Response) => void;
+  const update = vi.fn(
+    () =>
+      new Promise<Response>((resolve) => {
+        complete = resolve;
+      }),
+  );
+  const user = await openEnglishProfile(update);
+  const heading = screen.getByRole("heading", { name: "Task Paralysis" });
+  expect(document.activeElement).toBe(heading);
+  fireEvent.keyDown(heading, { key: "1", repeat: true });
+  fireEvent.keyDown(heading, { key: "1", ctrlKey: true });
+  expect(update).not.toHaveBeenCalled();
+  await user.keyboard("11");
+  expect(update).toHaveBeenCalledTimes(1);
+  await act(async () =>
+    complete(
+      Response.json({ error: { code: "storage_error" } }, { status: 500 }),
+    ),
+  );
+  expect(screen.getByRole("alert")).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Task Paralysis" })).toBe(heading);
+  expect(
+    screen
+      .getByRole("button", { name: "1 Doesn’t describe me" })
+      .getAttribute("aria-pressed"),
+  ).toBe("true");
+  await user.click(screen.getByRole("button", { name: "Try again" }));
+  await act(async () => complete(Response.json({ fitRating: 1 })));
+  expect(document.activeElement).toBe(
+    screen.getByRole("heading", { name: "All topics rated" }),
+  );
+  await user.click(screen.getByRole("button", { name: "Return home" }));
+  expect(
+    screen
+      .getByRole("progressbar", { name: "Overall fit rating progress" })
+      .getAttribute("value"),
+  ).toBe("1");
+});
+
+test("a digit typed in personal experience is saved as a note when skipping and leaves progress at zero", async () => {
+  const update = vi.fn(async () =>
+    Response.json({ personalExamples: ["Example 2"] }),
+  );
+  const user = await openEnglishProfile(update);
+  const notes = screen.getByRole("textbox", {
+    name: "Personal experience (optional)",
+  });
+  await user.type(notes, "Example 2");
+  expect(update).not.toHaveBeenCalled();
+  await user.click(screen.getByRole("button", { name: "Skip" }));
+  expect(update).toHaveBeenCalledWith(
+    "/api/profiles/personal/symptoms/symptom-001",
+    { personalExperience: "Example 2" },
+  );
+  await user.click(await screen.findByRole("button", { name: "Return home" }));
+  expect(
+    screen
+      .getByRole("progressbar", { name: "Overall fit rating progress" })
+      .getAttribute("value"),
+  ).toBe("0");
+  await user.click(screen.getByText("Executive functions"));
+  await user.click(screen.getByText("Personal experience", { exact: true }));
+  expect(screen.getByText("Example 2")).toBeTruthy();
+});
 
 beforeEach(async () => {
   localStorage.clear();

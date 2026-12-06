@@ -11,12 +11,13 @@ export class ProfileError extends Error {
 }
 
 export function createProfileStore(profilesDirectory) {
+  const pendingWrites = new Map();
   async function load(id) {
     let contents;
     try {
       contents = await readFile(join(profilesDirectory, `${id}.json`), 'utf8');
     } catch (error) {
-      if (error.code === 'ENOENT') throw new ProfileError(404, 'not_found', 'Profile not found.');
+      if (error.code === 'ENOENT') throw new ProfileError(404, 'profile_not_found', 'Profile not found.');
       throw error;
     }
     try {
@@ -53,5 +54,22 @@ export function createProfileStore(profilesDirectory) {
     }
   }
 
-  return { load, list, create, save };
+  async function updateAssessment(id, entryId, changes) {
+    const previousWrite = pendingWrites.get(id) ?? Promise.resolve();
+    const write = previousWrite.catch(() => {}).then(async () => {
+      const profile = await load(id);
+      const assessment = { ...profile.symptoms[entryId], ...changes };
+      profile.symptoms[entryId] = assessment;
+      await save(profile);
+      return assessment;
+    });
+    pendingWrites.set(id, write);
+    try {
+      return await write;
+    } finally {
+      if (pendingWrites.get(id) === write) pendingWrites.delete(id);
+    }
+  }
+
+  return { load, list, create, save, updateAssessment };
 }

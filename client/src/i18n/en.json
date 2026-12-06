@@ -40,10 +40,33 @@
     "unrated": "Not rated yet",
     "impact": "Impact: {{rating}}"
   },
+  "fitRating": {
+    "start": "Start guided rating",
+    "question": "How much does this describe you?",
+    "low": "Doesn’t describe me",
+    "high": "Describes me very well",
+    "home": "Return home",
+    "back": "Back",
+    "skip": "Skip",
+    "optionalExperience": "Personal experience (optional)",
+    "experience": "Personal experience",
+    "saving": "Saving…",
+    "empty": "No topics to rate",
+    "complete": "All topics rated",
+    "passComplete": "End of this pass",
+    "resumeHint": "Start another pass from home to revisit unrated topics.",
+    "saved": "Fit rating {{rating}} of 5",
+    "openEntry": "Rate {{name}} ({{status}})",
+    "overallProgress": "Overall fit rating progress",
+    "categoryProgress": "Fit rating progress for {{category}}",
+    "progressCount": "{{rated}} of {{total}} rated"
+  },
   "errors": {
     "invalid_name": "Enter a profile name.",
     "invalid_profile": "A profile file could not be read. The file was not changed. Check it and try again.",
-    "not_found": "Profile not found. Return to the profile list and try again.",
+    "not_found": "The local API could not find this route. Restart the server and try again.",
+    "profile_not_found": "Profile not found. Return to the profile list and try again.",
+    "catalog_entry_not_found": "This topic is no longer in the catalog. Reopen the profile and try again.",
     "storage_error": "Profile files could not be accessed. Check the folder and its permissions, then try again.",
     "unknown": "The action could not be completed. Please try again."
   }

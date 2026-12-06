@@ -9,13 +9,14 @@ export function App() {
   const { selectedProfile, loading, error, loadProfiles, selectProfile } =
     useProfilesStore();
   const [creating, setCreating] = useState(false);
+  const profileId = selectedProfile?.id;
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
     void loadProfiles();
   }, [loadProfiles]);
   useEffect(() => {
     if (!loading) main.current!.focus();
-  }, [selectedProfile, loading]);
+  }, [profileId, loading]);
   return (
     <>
       <AppHeader

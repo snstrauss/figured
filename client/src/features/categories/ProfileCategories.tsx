@@ -1,13 +1,23 @@
 import { useTranslation } from "react-i18next";
 import { Translated } from "../../shared/Text";
-import type { Catalog, Profile } from "../../shared/profile";
+import type { Catalog, Category, Profile } from "../../shared/profile";
 import { CategorySection } from "./CategorySection";
 
-type ProfileCategoriesProps = { profile: Profile; catalog: Catalog };
+export type OpenRatingEntry = (
+  id: string,
+  category: Category,
+  opener: HTMLButtonElement,
+) => void;
+type ProfileCategoriesProps = {
+  profile: Profile;
+  catalog: Catalog;
+  onOpenEntry: OpenRatingEntry;
+};
 
 export function ProfileCategories({
   profile,
   catalog,
+  onOpenEntry,
 }: ProfileCategoriesProps) {
   const { t } = useTranslation();
   return (
@@ -21,6 +31,7 @@ export function ProfileCategories({
           key={category.id}
           profile={profile}
           category={category}
+          onOpenEntry={onOpenEntry}
         />
       ))}
       {!catalog.categories.length && (

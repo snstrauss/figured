@@ -1,10 +1,28 @@
+import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  Activity,
+  BookOpen,
+  Clock3,
+  Heart,
+  Layers,
+  ListTodo,
+  Moon,
+  Repeat2,
+  ScanEye,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
+import { FitProgress } from "../profiles/ProfileWorkspace/FitProgress";
+import { countRated } from "../profiles/ProfileWorkspace/countRated";
+import type { OpenRatingEntry } from "./ProfileCategories";
 import { cva } from "class-variance-authority";
 import { Translated } from "../../shared/Text";
 import type { Category, ColorKey, Profile } from "../../shared/profile";
 import { SymptomRow } from "../symptoms/SymptomRow";
 
 const categoryVariants = cva(
-  "group overflow-clip rounded-xl border border-slate-200",
+  "overflow-clip rounded-xl border border-slate-200",
   {
     variants: {
       colorKey: {
@@ -22,60 +40,123 @@ const categoryVariants = cva(
   },
 );
 
+const categoryIcons: Partial<Record<string, LucideIcon>> = {
+  "category-01": ListTodo,
+  "category-02": ScanEye,
+  "category-03": Clock3,
+  "category-04": Heart,
+  "category-05": UsersRound,
+  "category-06": Repeat2,
+  "category-07": Moon,
+  "category-08": Activity,
+  "category-10": BookOpen,
+};
+
 type CategorySectionProps = {
   profile: Profile;
   category: Category;
+  onOpenEntry: OpenRatingEntry;
 };
 
-export function CategorySection({ profile, category }: CategorySectionProps) {
+export function CategorySection({
+  profile,
+  category,
+  onOpenEntry,
+}: CategorySectionProps) {
+  const { t } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+  const entriesId = useId();
+  const { entryIds } = category;
+  const name = t(category.name, { ns: "catalog" });
+
+  function toggle() {
+    setExpanded(!expanded);
+  }
+
   return (
-    <details className={categoryVariants({ colorKey: category.colorKey })}>
-      <CategoryHeading category={category} count={category.entryIds.length} />
-      <CategoryEntries profile={profile} entryIds={category.entryIds} />
-    </details>
+    <div className={categoryVariants({ colorKey: category.colorKey })}>
+      <CategoryHeading
+        category={category}
+        expanded={expanded}
+        entriesId={entriesId}
+        onToggle={toggle}
+      />
+      <div className="max-w-lg ps-10 pe-4 pb-3 sm:ps-13 sm:pe-6">
+        <FitProgress
+          label={t("fitRating.categoryProgress", { category: name })}
+          rated={countRated(profile, entryIds)}
+          total={entryIds.length}
+        />
+      </div>
+      <div id={entriesId} hidden={!expanded}>
+        {expanded && (
+          <CategoryEntries
+            profile={profile}
+            category={category}
+            onOpenEntry={onOpenEntry}
+          />
+        )}
+      </div>
+    </div>
   );
 }
 
 type CategoryHeadingProps = {
   category: Category;
-  count: number;
+  expanded: boolean;
+  entriesId: string;
+  onToggle: () => void;
 };
 
-function CategoryHeading({ category, count }: CategoryHeadingProps) {
+function CategoryHeading({
+  category,
+  expanded,
+  entriesId,
+  onToggle,
+}: CategoryHeadingProps) {
+  const Icon = categoryIcons[category.id] ?? Layers;
+
   return (
-    <summary className="flex cursor-pointer list-none items-center gap-2 p-4 sm:gap-3 sm:px-6 sm:py-4">
-      <span
-        aria-hidden="true"
-        className="h-4 w-2 shrink-0 rounded-sm border-2 border-current"
-      />
+    <button
+      type="button"
+      aria-expanded={expanded}
+      aria-controls={entriesId}
+      onClick={onToggle}
+      className="group flex w-full cursor-pointer items-center gap-2 px-4 pt-4 pb-2 text-start focus-visible:outline-offset-[-3px] sm:gap-3 sm:px-6"
+    >
+      <Icon aria-hidden="true" className="size-4 shrink-0" />
       <Translated
         namespace="catalog"
         i18nKey={category.name}
         className="flex-1 font-semibold"
       />
-      <span className="text-sm whitespace-nowrap">
-        <Translated i18nKey="workspace.entryCount" count={count} />
-      </span>
       <span
         aria-hidden="true"
-        className="ms-1.5 size-2 shrink-0 rotate-45 border-e-2 border-b-2 border-current group-open:rotate-225"
+        className="ms-1.5 size-2 shrink-0 rotate-45 border-e-2 border-b-2 border-current group-aria-expanded:rotate-225"
       />
-    </summary>
+    </button>
   );
 }
 
-type CategoryEntriesProps = { profile: Profile; entryIds: string[] };
+function CategoryEntries({
+  profile,
+  category,
+  onOpenEntry,
+}: CategorySectionProps) {
+  function openEntry(id: string, opener: HTMLButtonElement) {
+    onOpenEntry(id, category, opener);
+  }
 
-function CategoryEntries({ profile, entryIds }: CategoryEntriesProps) {
   return (
     <div className="bg-white px-4 sm:px-6">
-      {entryIds.length ? (
+      {category.entryIds.length ? (
         <ul>
-          {entryIds.map((symptomId) => (
+          {category.entryIds.map((symptomId) => (
             <SymptomRow
               key={symptomId}
-              profile={profile}
+              assessment={profile.symptoms[symptomId]}
               symptomId={symptomId}
+              onOpenEntry={openEntry}
             />
           ))}
         </ul>

@@ -31,6 +31,82 @@ function createProfile(request, name) {
   });
 }
 
+function patchAssessment(request, profile, entry, patch) {
+  return request(`/api/profiles/${profile.id}/symptoms/${entry}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(patch),
+  });
+}
+
+test('overlapping fit saves preserve existing impact, examples, and profile isolation', async (t) => {
+  const directory = await storage(t);
+  const request = await start(t, directory);
+  const first = await (await createProfile(request, 'First')).json();
+  const second = await (await createProfile(request, 'Second')).json();
+  first.symptoms['symptom-001'] = { impactRating: 4, personalExamples: ['First example', 'Second example'] };
+  await createProfileStore(directory).save(first);
+  const responses = await Promise.all([
+    patchAssessment(request, first, 'symptom-001', { fitRating: 1 }),
+    patchAssessment(request, first, 'symptom-003', { fitRating: 5 }),
+  ]);
+  assert.deepEqual(responses.map(({ status }) => status), [200, 200]);
+  assert.deepEqual(await responses[0].json(), { ...first.symptoms['symptom-001'], fitRating: 1 });
+  await request.close();
+  const reopened = await start(t, directory);
+  const saved = await (await reopened(`/api/profiles/${first.id}/state`)).json();
+  assert.deepEqual(saved.symptoms['symptom-001'], { ...first.symptoms['symptom-001'], fitRating: 1 });
+  assert.equal(saved.symptoms['symptom-003'].fitRating, 5);
+  assert.deepEqual(await (await reopened(`/api/profiles/${second.id}/state`)).json(), second);
+});
+
+test('invalid fit values and unknown catalog entries do not change a profile', async (t) => {
+  const request = await start(t, await storage(t));
+  const profile = await (await createProfile(request, 'Personal')).json();
+  for (const fitRating of [0, 6, 1.5, '3', null]) {
+    assert.equal((await patchAssessment(request, profile, 'symptom-001', { fitRating })).status, 400);
+  }
+  assert.equal((await patchAssessment(request, profile, 'unknown', { fitRating: 2 })).status, 404);
+  assert.deepEqual(await (await request(`/api/profiles/${profile.id}/state`)).json(), profile);
+});
+
+test('rating errors distinguish a missing profile, catalog entry, and API route', async (t) => {
+  const request = await start(t, await storage(t));
+  const profile = await (await createProfile(request, 'Personal')).json();
+  const missingProfile = await patchAssessment(request, { id: 'missing' }, 'symptom-001', { fitRating: 1 });
+  const missingEntry = await patchAssessment(request, profile, 'missing', { fitRating: 1 });
+  const missingRoute = await request('/api/unknown', { method: 'PATCH' });
+  for (const [response, code] of [
+    [missingProfile, 'profile_not_found'],
+    [missingEntry, 'catalog_entry_not_found'],
+    [missingRoute, 'not_found'],
+  ]) {
+    assert.equal(response.status, 404);
+    assert.equal((await response.json()).error.code, code);
+  }
+});
+
+test('notes-only and combined saves survive restart and can clear a note', async (t) => {
+  const directory = await storage(t);
+  const request = await start(t, directory);
+  const profile = await (await createProfile(request, 'Personal')).json();
+  const notesOnly = await patchAssessment(request, profile, 'symptom-001', { personalExperience: 'Example 2' });
+  assert.equal(notesOnly.status, 200);
+  assert.deepEqual(await notesOnly.json(), { personalExamples: ['Example 2'] });
+  const combined = await patchAssessment(request, profile, 'symptom-003', { fitRating: 3, personalExperience: 'Another example' });
+  assert.equal(combined.status, 200);
+  assert.equal((await patchAssessment(request, profile, 'symptom-003', { personalExperience: [] })).status, 400);
+  await request.close();
+  const reopened = await start(t, directory);
+  const saved = await (await reopened(`/api/profiles/${profile.id}/state`)).json();
+  assert.deepEqual(saved.symptoms, {
+    'symptom-001': { personalExamples: ['Example 2'] },
+    'symptom-003': { fitRating: 3, personalExamples: ['Another example'] },
+  });
+  const cleared = await patchAssessment(reopened, profile, 'symptom-003', { personalExperience: '' });
+  assert.deepEqual(await cleared.json(), { fitRating: 3, personalExamples: [] });
+});
+
 test('a new profile stores only personal assessments and browses a shared translated catalog', async (t) => {
   const request = await start(t, await storage(t));
   assert.deepEqual(await (await request('/api/profiles')).json(), { profiles: [] });

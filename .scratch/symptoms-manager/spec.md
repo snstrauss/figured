@@ -2,6 +2,8 @@
 
 Status: ready-for-agent
 
+The [Guided fit rating specification](guided-fit-rating.md) supersedes this document's rating interaction and scale for the guided flow and nested review. It records the latest decisions on personal experience and progress.
+
 ## Problem Statement
 
 The existing list contains 100 symptom entries across nine categories, but static Markdown is awkward for assessing personal relevance, reorganizing entries, writing personal examples, and setting duplicates aside. Guy needs a small, readable local tool that makes these actions practical without turning them into another large platform project.

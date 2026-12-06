@@ -1,6 +1,11 @@
 import i18n from "../../i18n/i18n";
 import { create } from "zustand";
-import type { Catalog, Profile, ProfileSummary } from "../../shared/profile";
+import type {
+  AssessmentChanges,
+  Catalog,
+  Profile,
+  ProfileSummary,
+} from "../../shared/profile";
 import { profilesApi } from "./profilesApi";
 
 type ProfilesState = {
@@ -16,6 +21,11 @@ type ProfilesActions = {
   loadProfiles: () => Promise<void>;
   openProfile: (id: string) => Promise<void>;
   selectProfile: (profile: Profile) => void;
+  saveAssessment: (
+    profileId: string,
+    entryId: string,
+    changes: AssessmentChanges,
+  ) => Promise<void>;
 };
 
 export const useProfilesStore = create<ProfilesState & ProfilesActions>()(
@@ -31,9 +41,12 @@ export const useProfilesStore = create<ProfilesState & ProfilesActions>()(
       set({ selectedProfile: null, loading: true, error: null });
       try {
         const [{ profiles }, catalog] = await Promise.all([
-          profilesApi.list(), profilesApi.catalog(),
+          profilesApi.list(),
+          profilesApi.catalog(),
         ]);
-        for (const [language, dictionary] of Object.entries(catalog.translations)) {
+        for (const [language, dictionary] of Object.entries(
+          catalog.translations,
+        )) {
           i18n.addResourceBundle(language, "catalog", dictionary);
         }
         set({ profiles, catalog, loading: false });
@@ -53,5 +66,23 @@ export const useProfilesStore = create<ProfilesState & ProfilesActions>()(
     },
 
     selectProfile: (profile) => set({ selectedProfile: profile }),
+
+    async saveAssessment(profileId, entryId, changes) {
+      const assessment = await profilesApi.updateAssessment(
+        profileId,
+        entryId,
+        changes,
+      );
+      set((state) => {
+        const profile = state.selectedProfile;
+        if (profile?.id !== profileId) return state;
+        return {
+          selectedProfile: {
+            ...profile,
+            symptoms: { ...profile.symptoms, [entryId]: assessment },
+          },
+        };
+      });
+    },
   }),
 );

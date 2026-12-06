@@ -1,23 +1,47 @@
+import type { MouseEvent } from "react";
+import { useTranslation } from "react-i18next";
+import { Button } from "../../shared/Button";
 import { Translated } from "../../shared/Text";
-import type { Profile } from "../../shared/profile";
-
-const symptomTranslationKeys = (symptomId: string) => ({
-  name: `symptoms.${symptomId}.name`,
-  generalDescription: `symptoms.${symptomId}.generalDescription`,
-});
+import type { SymptomAssessment } from "../../shared/profile";
+import { symptomTranslationKeys } from "./symptomTranslationKeys";
 
 type SymptomRowProps = {
-  profile: Profile;
+  assessment?: SymptomAssessment;
   symptomId: string;
+  onOpenEntry: (id: string, opener: HTMLButtonElement) => void;
 };
 
-export function SymptomRow({ profile, symptomId }: SymptomRowProps) {
+export function SymptomRow({
+  assessment,
+  symptomId,
+  onOpenEntry,
+}: SymptomRowProps) {
+  const { t } = useTranslation();
+  const rating = assessment?.fitRating;
+  const name = t(symptomTranslationKeys(symptomId).name, { ns: "catalog" });
+  const ratingText =
+    rating === undefined
+      ? t("workspace.unrated")
+      : t("fitRating.saved", { rating });
+
+  function openEntry(event: MouseEvent<HTMLButtonElement>) {
+    onOpenEntry(symptomId, event.currentTarget);
+  }
+
   return (
-    <li className="flex items-start gap-2.5 border-b border-slate-100 py-3.5 last:border-0 sm:gap-4">
-      <SymptomSummary symptomId={symptomId} />
-      <SymptomImpactRating
-        rating={profile.symptoms[symptomId]?.impactRating ?? null}
-      />
+    <li className="flex flex-wrap items-start gap-2.5 border-b border-slate-100 py-3.5 last:border-0 sm:flex-nowrap sm:gap-4">
+      <div className="min-w-36 flex-1 space-y-2">
+        <SymptomSummary symptomId={symptomId} />
+        <SavedExamples examples={assessment?.personalExamples ?? []} />
+      </div>
+      <Button
+        variant="secondary"
+        className="shrink-0 text-sm"
+        onClick={openEntry}
+        aria-label={t("fitRating.openEntry", { name, status: ratingText })}
+      >
+        {ratingText}
+      </Button>
     </li>
   );
 }
@@ -44,15 +68,19 @@ function SymptomSummary({ symptomId }: SymptomSummaryProps) {
   );
 }
 
-type SymptomImpactRatingProps = { rating: number | null };
-
-function SymptomImpactRating({ rating }: SymptomImpactRatingProps) {
+function SavedExamples({ examples }: { examples: string[] }) {
+  if (!examples.length) return null;
   return (
-    <span className="text-sm whitespace-nowrap text-slate-500">
-      <Translated
-        i18nKey={rating === null ? "workspace.unrated" : "workspace.impact"}
-        values={{ rating: rating ?? 0 }}
-      />
-    </span>
+    <details className="space-y-2 text-sm">
+      <summary className="cursor-pointer font-medium text-teal-800">
+        <Translated i18nKey="fitRating.experience" />
+      </summary>
+      <div
+        dir="auto"
+        className="whitespace-pre-wrap wrap-anywhere rounded-lg bg-slate-50 p-3 text-slate-700"
+      >
+        {examples.join("\n\n")}
+      </div>
+    </details>
   );
 }

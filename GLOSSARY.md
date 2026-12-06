@@ -20,6 +20,9 @@ A named group of symptom entries with its own color. Entries display the color o
 **Impact rating**:
 The user's current assessment of how strongly an entry affects them, from 1 (not an issue) to 5 (very strong).
 
+**Fit rating**:
+The user's assessment of how closely an entry describes their own experience, from 1 (doesn't describe me) to 5 (describes me very well).
+
 **Not rated**:
 An entry without an assessment. This is distinct from a rating of 1.
 
